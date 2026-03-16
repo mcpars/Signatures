@@ -7,13 +7,13 @@ def sign(m):
     w3 = Web3()
 
     # TODO create an account for signing the message
-    account_object = 0  # Create an Eth account
-    public_key = 0  # Eth account public key
-    private_key = 0  # Eth account private key
+    account_object = w3.eth.account.create()  # Create an Eth account
+    public_key = account_object.address  # Eth account public key
+    private_key = account_object.key  # Eth account private key
 
     # TODO sign the given message "m"
-    message = m  # Encode the message
-    signed_message = 0  # Sign the message
+    message = encode_defunct(text=m)  # Encode the message
+    signed_message = account_object.sign_message(message)  # Sign the message
 
 
     """You can save the account public/private keypair that prints in the next section
